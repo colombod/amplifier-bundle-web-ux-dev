@@ -1,0 +1,29 @@
+[project]
+name = "amplifier-tool-visual-compare"
+version = "1.0.0"
+description = "Visual comparison tool for screenshot regression testing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Amplifier Team" }
+]
+
+dependencies = [
+    "amplifier-core>=0.1.0",
+    "pillow>=10.0.0",
+    "pixelmatch>=0.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["amplifier_module_tool_visual_compare"]
