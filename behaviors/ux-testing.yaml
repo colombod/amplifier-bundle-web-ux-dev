@@ -1,0 +1,35 @@
+bundle:
+  name: ux-testing-behavior
+  version: 1.0.0
+  description: UX testing and verification tools - extends browser bundle with dev-focused capabilities
+
+tools:
+  # Visual comparison tool using pixelmatch (our unique contribution)
+  - module: tool-visual-compare
+    source: ../modules/tool-visual-compare
+
+  # Playwright MCP for additional DevTools access (console, network, DOM)
+  # Note: Samuel's bundle provides agent-browser for navigation/interaction
+  # We add Playwright MCP specifically for DevTools inspection capabilities
+  - module: tool-mcp
+    source: git+https://github.com/microsoft/amplifier-module-tool-mcp@main
+    config:
+      verbose_servers: false
+      max_content_size: 50000
+      servers:
+        playwright:
+          command: npx
+          args: ["-y", "@playwright/mcp@latest"]
+          env:
+            PLAYWRIGHT_BROWSERS_PATH: "${HOME}/.cache/ms-playwright"
+
+agents:
+  include:
+    - web-ux-expert:ux-expert
+    - web-ux-expert:visual-verifier
+    - web-ux-expert:dom-inspector
+    - web-ux-expert:preflight-checker
+
+context:
+  include:
+    - web-ux-expert:context/instructions.md

@@ -1,0 +1,73 @@
+recipe:
+  name: debug-ui-issue
+  description: Debug a reported UI issue - captures console errors, network state, and DOM
+  version: 1.0.0
+
+inputs:
+  url:
+    description: URL where the issue occurs
+    required: true
+  issue_description:
+    description: Description of the UI issue
+    required: true
+
+steps:
+  - id: reproduce
+    agent: browser:browser-operator
+    prompt: |
+      Navigate to {{inputs.url}} to investigate this issue:
+      "{{inputs.issue_description}}"
+      
+      Report what you observe on the page.
+
+  - id: console-analysis
+    agent: web-ux-expert:dom-inspector
+    prompt: |
+      Analyze console errors and warnings at {{inputs.url}}.
+      
+      The reported issue is: "{{inputs.issue_description}}"
+      
+      Look for:
+      - JavaScript errors that might cause this symptom
+      - Failed network requests
+      - Relevant warnings
+      
+      Correlate findings with the reported issue.
+
+  - id: dom-analysis
+    agent: web-ux-expert:dom-inspector
+    prompt: |
+      Analyze the DOM structure at {{inputs.url}}.
+      
+      The reported issue is: "{{inputs.issue_description}}"
+      
+      Check for:
+      - Missing elements that should be present
+      - Hidden elements (CSS visibility issues)
+      - Incorrect element structure
+      
+      Use the accessibility snapshot to understand the DOM state.
+
+  - id: screenshot
+    agent: web-ux-expert:visual-verifier
+    prompt: |
+      Capture a screenshot of {{inputs.url}} showing the current state.
+      This provides visual evidence of the issue.
+
+  - id: diagnosis
+    agent: web-ux-expert:ux-expert
+    prompt: |
+      Provide a diagnosis for this UI issue:
+      
+      **Reported Issue**: "{{inputs.issue_description}}"
+      **URL**: {{inputs.url}}
+      
+      **Console Analysis**: {{steps.console-analysis.result}}
+      **DOM Analysis**: {{steps.dom-analysis.result}}
+      **Screenshot**: {{steps.screenshot.result}}
+      
+      Synthesize findings into:
+      1. Root cause (most likely)
+      2. Evidence supporting the diagnosis
+      3. Recommended fix with specific file/code suggestions
+      4. Verification steps after fix

@@ -1,0 +1,67 @@
+recipe:
+  name: pre-commit-verify
+  description: Verify UI changes before committing - checks for console errors and visual regressions
+  version: 1.0.0
+
+inputs:
+  url:
+    description: URL to verify (e.g., http://localhost:3000)
+    required: true
+  baseline_name:
+    description: Name of baseline to compare against (optional)
+    required: false
+  viewport:
+    description: Viewport size (desktop, tablet, mobile)
+    default: desktop
+
+steps:
+  - id: preflight
+    agent: web-ux-expert:preflight-checker
+    prompt: |
+      Run a quick preflight check to ensure browser tools are available.
+      If any issues, report them clearly so the user can fix before continuing.
+
+  - id: navigate
+    agent: browser:browser-operator
+    prompt: |
+      Navigate to {{inputs.url}} and wait for the page to fully load.
+      Report if there are any issues accessing the URL.
+
+  - id: console-check
+    agent: web-ux-expert:dom-inspector
+    prompt: |
+      Check the console for errors and warnings at {{inputs.url}}.
+      Report:
+      - Number of errors (CRITICAL if any)
+      - Number of warnings
+      - Specific error messages with sources
+      
+      This is for pre-commit verification, so any errors should block the commit.
+
+  - id: visual-check
+    agent: web-ux-expert:visual-verifier
+    prompt: |
+      Take a screenshot of {{inputs.url}} at {{inputs.viewport}} viewport.
+      
+      {% if inputs.baseline_name %}
+      Compare against baseline "{{inputs.baseline_name}}".
+      Report the diff percentage and any visual differences.
+      {% else %}
+      No baseline specified. Report that visual baseline should be created.
+      {% endif %}
+
+  - id: summary
+    agent: web-ux-expert:ux-expert
+    prompt: |
+      Synthesize the pre-commit verification results:
+      
+      Console check: {{steps.console-check.result}}
+      Visual check: {{steps.visual-check.result}}
+      
+      Provide a clear PASS/FAIL verdict for commit readiness.
+      
+      PASS criteria:
+      - Zero console errors
+      - Visual diff < 1% (if baseline exists)
+      
+      Format the output as a commit checklist.

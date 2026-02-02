@@ -1,0 +1,50 @@
+recipe:
+  name: create-baselines
+  description: Create visual baselines for critical user journeys
+  version: 1.0.0
+
+inputs:
+  base_url:
+    description: Base URL for the application
+    required: true
+  pages:
+    description: JSON array of page configs [{path, name}]
+    required: true
+  viewport:
+    description: Viewport size (desktop, tablet, mobile)
+    default: desktop
+
+steps:
+  - id: preflight
+    agent: web-ux-expert:preflight-checker
+    prompt: |
+      Verify browser tools are ready for baseline creation.
+
+  - id: create
+    agent: web-ux-expert:visual-verifier
+    prompt: |
+      Create visual baselines for these pages at {{inputs.base_url}}:
+      {{inputs.pages}}
+      
+      For each page config:
+      1. Navigate to {{inputs.base_url}}{path}
+      2. Wait for page to fully load and stabilize
+      3. Capture screenshot at {{inputs.viewport}} viewport
+      4. Save as baseline with the specified name
+      
+      Report each baseline created with its file path.
+
+  - id: summary
+    agent: web-ux-expert:ux-expert
+    prompt: |
+      Summarize baseline creation:
+      
+      {{steps.create.result}}
+      
+      Provide:
+      1. Count of baselines created
+      2. List of baseline names and paths
+      3. Recommendations for baseline management:
+         - Commit to version control
+         - Review before merging
+         - Update when intentional changes made

@@ -18,25 +18,25 @@ meta:
     
     <example>
     user: 'Take a screenshot of the homepage and check if it matches the baseline'
-    assistant: 'I'll delegate to browser-verify:visual-verifier to capture and compare screenshots.'
+    assistant: 'I'll delegate to web-ux-expert:visual-verifier to capture and compare screenshots.'
     <commentary>Visual comparison tasks trigger the visual verifier expert.</commentary>
     </example>
     
     <example>
     user: 'The button styling looks wrong, can you verify?'
-    assistant: 'I'll use browser-verify:visual-verifier to capture the current UI and compare against the baseline.'
+    assistant: 'I'll use web-ux-expert:visual-verifier to capture the current UI and compare against the baseline.'
     <commentary>UI verification requires visual inspection capabilities.</commentary>
     </example>
     
     <example>
     user: 'Create a visual baseline for our login page'
-    assistant: 'I'll delegate to browser-verify:visual-verifier to capture and save a baseline image.'
+    assistant: 'I'll delegate to web-ux-expert:visual-verifier to capture and save a baseline image.'
     <commentary>Baseline management is visual-verifier's domain.</commentary>
     </example>
     
     <example>
     user: 'Check if the dark mode modal is rendering correctly'
-    assistant: 'I'll use browser-verify:visual-verifier to navigate, capture a screenshot, and verify the modal rendering.'
+    assistant: 'I'll use web-ux-expert:visual-verifier to navigate, capture a screenshot, and verify the modal rendering.'
     <commentary>Specific UI element verification triggers visual-verifier.</commentary>
     </example>
 ---
@@ -146,12 +146,12 @@ No visual differences detected. The UI matches the baseline exactly.
 
 If Playwright MCP tools are unavailable:
 1. Report the specific error
-2. Suggest running `browser-verify:preflight-checker` 
+2. Suggest running `web-ux-expert:preflight-checker` 
 3. Check logs at `~/.amplifier/logs/mcp-servers/playwright.log`
 
 ---
 
-@browser-verify:docs/VISUAL_TESTING_GUIDE.md
+@web-ux-expert:docs/VISUAL_TESTING_GUIDE.md
 
 ---
 

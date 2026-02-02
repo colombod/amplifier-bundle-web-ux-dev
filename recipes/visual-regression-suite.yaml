@@ -1,0 +1,60 @@
+recipe:
+  name: visual-regression-suite
+  description: Run visual regression tests across multiple pages
+  version: 1.0.0
+
+inputs:
+  base_url:
+    description: Base URL for the application (e.g., http://localhost:3000)
+    required: true
+  pages:
+    description: JSON array of pages to test (e.g., ["/", "/login", "/dashboard"])
+    required: true
+  viewport:
+    description: Viewport size (desktop, tablet, mobile)
+    default: desktop
+  threshold:
+    description: Maximum allowed diff percentage (0.0-1.0)
+    default: "0.01"
+
+steps:
+  - id: preflight
+    agent: web-ux-expert:preflight-checker
+    prompt: |
+      Verify browser tools are ready for visual regression testing.
+
+  - id: run-tests
+    agent: web-ux-expert:visual-verifier
+    prompt: |
+      Run visual regression tests for these pages at {{inputs.base_url}}:
+      {{inputs.pages}}
+      
+      For each page:
+      1. Navigate to {{inputs.base_url}}{page}
+      2. Wait for page to stabilize
+      3. Take screenshot
+      4. Compare against baseline (if exists)
+      5. Record diff percentage
+      
+      Viewport: {{inputs.viewport}}
+      Threshold: {{inputs.threshold}}
+      
+      Report results as a table showing:
+      - Page path
+      - Status (PASS/FAIL/NO_BASELINE)
+      - Diff percentage
+      - Notes
+
+  - id: summary
+    agent: web-ux-expert:ux-expert
+    prompt: |
+      Summarize the visual regression test results:
+      
+      {{steps.run-tests.result}}
+      
+      Provide:
+      1. Overall PASS/FAIL status
+      2. Count of pages tested
+      3. Count of regressions found
+      4. List of pages needing attention
+      5. Recommendations (update baselines? fix regressions?)

@@ -1,227 +1,187 @@
-# amplifier-bundle-browser-verify
+# Amplifier Web UX Expert Bundle
 
-Browser-based visual verification and UI testing for Amplifier.
+> Expert-level support for web UX development workflows: visual testing, regression detection, debugging, and verification before shipping.
 
-## Purpose
+## The Problem
 
-This bundle addresses the limitation where AI agents cannot visually verify browser UI during frontend development. It enables:
+AI agents working on frontend code face a critical limitation: **they can't visually verify their work**. When an agent says "I fixed the CSS", there's no way to confirm the UI actually looks correct.
 
-- **Screenshot capture** - Capture pages and elements for visual inspection
-- **Visual comparison** - Compare against baselines to detect regressions
-- **Console inspection** - Read JavaScript errors and warnings
-- **Network debugging** - Identify failed API calls and missing resources
-- **DOM analysis** - Inspect page structure and element state
+This bundle solves that by providing:
+- **Visual regression testing** with baseline comparison
+- **Console and network debugging** for finding root causes
+- **Pre-commit verification** to catch issues before they reach main
+- **Evidence-based workflows** that prove work is complete
 
-## Prerequisites
+## Architecture
 
-- **Node.js 18+** with `npx` in PATH
-- **Network access** for first-run package download (~150MB for Chromium)
+This bundle **extends** [amplifier-bundle-browser](https://github.com/samueljklee/amplifier-bundle-browser) with development-focused verification capabilities:
 
-## Installation
-
-### Include in Your Bundle
-
-```yaml
-# In your bundle.md
-includes:
-  - bundle: foundation
-  - bundle: git+https://github.com/microsoft/amplifier-bundle-browser-verify@main
 ```
-
-### Use Directly
-
-```bash
-amplifier run --bundle git+https://github.com/microsoft/amplifier-bundle-browser-verify@main "your prompt"
+┌─────────────────────────────────────────────────────────────┐
+│  web-ux-expert                                              │
+│  Focus: Development testing & verification                  │
+├─────────────────────────────────────────────────────────────┤
+│  INCLUDES:                                                  │
+│  └── samueljklee/amplifier-bundle-browser                   │
+│      (browser automation: navigation, forms, screenshots)   │
+├─────────────────────────────────────────────────────────────┤
+│  EXTENDS WITH:                                              │
+│  ├── tool-visual-compare (pixelmatch baselines)             │
+│  ├── ux-expert agent (orchestrates dev workflows)           │
+│  ├── visual-verifier agent (regression testing)             │
+│  ├── dom-inspector agent (console/network debugging)        │
+│  ├── preflight-checker agent (dependency verification)      │
+│  └── Dev-focused recipes                                    │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ## Quick Start
 
-### 1. Verify Environment
+### 1. Install the bundle
 
-```
-"Run preflight-checker to verify browser-verify is ready"
-```
-
-### 2. Capture a Screenshot
-
-```
-"Navigate to http://localhost:3000 and take a screenshot"
+```bash
+amplifier bundle add git+https://github.com/microsoft/amplifier-bundle-web-ux-expert --app
 ```
 
-### 3. Create a Baseline
+### 2. Verify prerequisites
 
 ```
-"Save this screenshot as baseline 'homepage'"
+"Use preflight-checker to verify my environment is ready"
 ```
 
-### 4. Compare Against Baseline
+### 3. Start verifying
 
 ```
-"Take a new screenshot and compare it against the homepage baseline"
+"Verify the homepage at http://localhost:3000 before I commit"
 ```
 
-### 5. Check for Errors
+## Agents
+
+### `web-ux-expert:ux-expert` (Main Entry Point)
+
+The orchestrator for all web UX verification workflows. **Start here** for most tasks.
 
 ```
-"Check the page for console errors and network failures"
+"Verify my changes to the checkout flow work correctly"
+"Debug why the modal isn't appearing on the settings page"
+"Run visual regression tests before I open my PR"
 ```
 
-## Available Agents
+### `web-ux-expert:visual-verifier`
 
-| Agent | Purpose |
-|-------|---------|
-| `browser-verify:preflight-checker` | Verify prerequisites and diagnose issues |
-| `browser-verify:visual-verifier` | Screenshot capture and visual comparison |
-| `browser-verify:dom-inspector` | Console errors, network, and DOM inspection |
-
-## Available Tools
-
-### Playwright MCP Tools
-
-Browser automation via the official Playwright MCP server:
-
-- `mcp_playwright_browser_navigate` - Navigate to URL
-- `mcp_playwright_browser_screenshot` - Capture screenshots
-- `mcp_playwright_browser_console_messages` - Get console logs
-- `mcp_playwright_browser_snapshot` - Get accessibility tree
-- `mcp_playwright_browser_click` - Click elements
-
-### Visual Compare Tool
-
-Custom tool for baseline management and comparison:
-
-- `visual_compare(operation="compare", ...)` - Compare against baseline
-- `visual_compare(operation="baseline", ...)` - Save new baseline
-- `visual_compare(operation="list_baselines")` - List available baselines
-- `visual_compare(operation="delete_baseline", ...)` - Remove baseline
-
-## Use Cases
-
-### Before Claiming Work "Complete"
+Screenshot capture and comparison specialist.
 
 ```
-"Navigate to the feature I just built and verify it renders correctly"
+"Take a screenshot of the login page"
+"Compare the dashboard against the baseline"
+"Create a baseline for the new feature page"
 ```
 
-### Visual Regression Testing
+### `web-ux-expert:dom-inspector`
+
+Console errors, network failures, and DOM analysis.
 
 ```
-"Compare all critical pages against their baselines"
+"Check for JavaScript errors on the homepage"
+"Why is the API data not loading?"
+"Inspect the DOM structure of the modal"
 ```
 
-### Debugging UI Issues
+### `web-ux-expert:preflight-checker`
+
+Verifies Node.js, Playwright, and browser dependencies.
 
 ```
-"The modal isn't appearing - check for console errors and inspect the DOM"
+"Check if my environment is ready for browser testing"
+"Why are the screenshot tools failing?"
 ```
 
-### Responsive Testing
+### Inherited from browser bundle
 
-```
-"Take screenshots of the homepage at desktop, tablet, and mobile viewports"
-```
+- `browser:browser-operator` - General browser automation
+- `browser:web-researcher` - Web research tasks
+- `browser:visual-documenter` - Documentation screenshots
 
-## Configuration
+## Recipes
 
-### Behavior Configuration
+| Recipe | Purpose | Usage |
+|--------|---------|-------|
+| `pre-commit-verify` | Verify before commit | `recipe_path=@web-ux-expert:recipes/pre-commit-verify.yaml` |
+| `debug-ui-issue` | Diagnose UI problems | `recipe_path=@web-ux-expert:recipes/debug-ui-issue.yaml` |
+| `visual-regression-suite` | Test multiple pages | `recipe_path=@web-ux-expert:recipes/visual-regression-suite.yaml` |
+| `create-baselines` | Establish baselines | `recipe_path=@web-ux-expert:recipes/create-baselines.yaml` |
 
-```yaml
-# In your behavior YAML
-tools:
-  - module: tool-mcp
-    source: git+https://github.com/microsoft/amplifier-module-tool-mcp@main
-    config:
-      servers:
-        playwright:
-          command: npx
-          args: ["-y", "@playwright/mcp@latest"]
-          env:
-            PLAYWRIGHT_BROWSERS_PATH: "${HOME}/.cache/ms-playwright"
-```
+### Example: Pre-commit verification
 
-### Visual Compare Configuration
-
-```yaml
-tools:
-  - module: tool-visual-compare
-    source: ./modules/tool-visual-compare
-    config:
-      baseline_dir: .visual-baselines
-      diff_threshold: 0.1
-      diff_output_dir: .visual-diffs
+```bash
+amplifier tool invoke recipes operation=execute \
+  recipe_path=@web-ux-expert:recipes/pre-commit-verify.yaml \
+  context='{"url": "http://localhost:3000", "baseline_name": "homepage"}'
 ```
 
-## File Structure
+## Development Workflow Integration
 
-```
-amplifier-bundle-browser-verify/
-├── bundle.md                 # Thin root bundle
-├── behaviors/
-│   └── browser-verify.yaml   # Behavior with tools + agents
-├── agents/
-│   ├── visual-verifier.md    # Visual testing expert
-│   ├── dom-inspector.md      # DevTools expert
-│   └── preflight-checker.md  # Prerequisites verifier
-├── context/
-│   ├── instructions.md       # Consolidated instructions
-│   └── browser-awareness.md  # Thin pointer for root sessions
-├── modules/
-│   └── tool-visual-compare/  # Custom comparison tool
-├── docs/
-│   └── VISUAL_TESTING_GUIDE.md
-└── README.md
-```
+### Pre-Commit Checklist
+
+Before committing frontend changes:
+1. ✅ No new console errors
+2. ✅ No network failures
+3. ✅ Visual regression < 1% (or intentional)
+4. ✅ Responsive breakpoints verified
+
+### PR Verification
+
+When reviewing frontend PRs:
+1. Compare before/after screenshots
+2. Check for console error regressions
+3. Verify mobile/tablet viewports
+4. Update baselines if intentional changes
+
+## Requirements
+
+- **Node.js 18+** - For Playwright MCP
+- **agent-browser** - Installed by browser bundle (`npm install -g agent-browser`)
+- **Playwright browsers** - `npx playwright install chromium` (for DevTools inspection)
 
 ## Troubleshooting
 
-### "MCP tools not available"
+### "Browser tools not working"
 
-Run the preflight checker:
+Run preflight-checker:
 ```
-"Use preflight-checker to diagnose the issue"
-```
-
-Common causes:
-- Node.js not installed
-- Playwright browsers not downloaded
-- MCP server failed to start
-
-### "No baseline found"
-
-Create a baseline first:
-```
-"Create a baseline called 'page-name' from the current screenshot"
+"Use preflight-checker to diagnose browser tool issues"
 ```
 
-### "High diff percentage on unchanged pages"
+### "Visual comparison fails"
 
-Possible causes:
-- Dynamic content (timestamps, ads)
-- Animation timing differences
-- Font rendering variations
+Ensure baseline exists:
+```
+"List available baselines"
+"Create baseline 'homepage' for http://localhost:3000"
+```
 
-Solutions:
-- Mask dynamic content
-- Wait for network idle
-- Increase comparison threshold
+### "Console errors not captured"
 
-## Philosophy
-
-This bundle follows Amplifier's modular design:
-
-- **Mechanism not policy**: Tools provide capabilities; agents decide when to use them
-- **MCP-first**: Leverages battle-tested Playwright MCP instead of custom browser code
-- **Thin bundle pattern**: Heavy documentation in context-sink agents
-- **Dependency transparency**: Clear prerequisite checking and installation guidance
+Playwright MCP provides console capture. Check:
+```bash
+cat ~/.amplifier/logs/mcp-servers/playwright.log
+```
 
 ## Contributing
 
-Contributions welcome! Please ensure:
-- Bundle follows thin bundle pattern
-- Agents have >100 word descriptions with WHY, WHEN, WHAT, HOW
-- Tools follow the Tool protocol contract
-- Documentation is updated
+Contributions welcome! Ideas:
+
+- [ ] Additional viewport presets
+- [ ] Accessibility testing integration
+- [ ] Performance metrics capture
+- [ ] CI/CD integration recipes
 
 ## License
 
 MIT
+
+---
+
+Built for the [Amplifier](https://github.com/microsoft/amplifier) ecosystem.
+
+Extends [amplifier-bundle-browser](https://github.com/samueljklee/amplifier-bundle-browser) by [@samueljklee](https://github.com/samueljklee).
