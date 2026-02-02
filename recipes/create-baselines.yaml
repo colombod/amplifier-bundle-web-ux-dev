@@ -16,12 +16,12 @@ inputs:
 
 steps:
   - id: preflight
-    agent: web-ux-expert:preflight-checker
+    agent: web-ux-dev:preflight-checker
     prompt: |
       Verify browser tools are ready for baseline creation.
 
   - id: create
-    agent: web-ux-expert:visual-verifier
+    agent: web-ux-dev:visual-verifier
     prompt: |
       Create visual baselines for these pages at {{inputs.base_url}}:
       {{inputs.pages}}
@@ -35,7 +35,7 @@ steps:
       Report each baseline created with its file path.
 
   - id: summary
-    agent: web-ux-expert:ux-expert
+    agent: web-ux-dev:ux-expert
     prompt: |
       Summarize baseline creation:
       

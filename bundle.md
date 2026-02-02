@@ -1,6 +1,6 @@
 ---
 bundle:
-  name: web-ux-expert
+  name: web-ux-dev
   version: 1.0.0
   description: Web UX development expert - testing, verification, and debugging for frontend workflows
 
@@ -8,7 +8,7 @@ includes:
   # Browser automation primitives from Samuel's bundle
   - bundle: git+https://github.com/samueljklee/amplifier-bundle-browser@main
   # Our testing and verification extensions
-  - bundle: web-ux-expert:behaviors/ux-testing.yaml
+  - bundle: web-ux-dev:behaviors/ux-testing.yaml
 ---
 
 # Web UX Expert Bundle
@@ -26,7 +26,7 @@ This bundle extends browser automation with **development-focused verification**
 
 ## Delegation
 
-For web UX development tasks, delegate to `web-ux-expert:ux-expert`:
+For web UX development tasks, delegate to `web-ux-dev:ux-expert`:
 
 ```
 "Verify the login page renders correctly and has no console errors"
@@ -47,4 +47,4 @@ For web UX development tasks, delegate to `web-ux-expert:ux-expert`:
 - DOM/accessibility inspection
 - Development workflow integration
 
-@web-ux-expert:context/ux-awareness.md
+@web-ux-dev:context/ux-awareness.md

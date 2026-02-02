@@ -21,7 +21,7 @@ steps:
       Report what you observe on the page.
 
   - id: console-analysis
-    agent: web-ux-expert:dom-inspector
+    agent: web-ux-dev:dom-inspector
     prompt: |
       Analyze console errors and warnings at {{inputs.url}}.
       
@@ -35,7 +35,7 @@ steps:
       Correlate findings with the reported issue.
 
   - id: dom-analysis
-    agent: web-ux-expert:dom-inspector
+    agent: web-ux-dev:dom-inspector
     prompt: |
       Analyze the DOM structure at {{inputs.url}}.
       
@@ -49,13 +49,13 @@ steps:
       Use the accessibility snapshot to understand the DOM state.
 
   - id: screenshot
-    agent: web-ux-expert:visual-verifier
+    agent: web-ux-dev:visual-verifier
     prompt: |
       Capture a screenshot of {{inputs.url}} showing the current state.
       This provides visual evidence of the issue.
 
   - id: diagnosis
-    agent: web-ux-expert:ux-expert
+    agent: web-ux-dev:ux-expert
     prompt: |
       Provide a diagnosis for this UI issue:
       

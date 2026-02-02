@@ -16,19 +16,19 @@ meta:
     
     <example>
     user: 'The browser screenshot tool isn't working'
-    assistant: 'I'll delegate to web-ux-expert:preflight-checker to diagnose the issue.'
+    assistant: 'I'll delegate to web-ux-dev:preflight-checker to diagnose the issue.'
     <commentary>Tool failures trigger preflight checker for diagnosis.</commentary>
     </example>
     
     <example>
     user: 'Set up browser verification for my project'
-    assistant: 'I'll first use web-ux-expert:preflight-checker to verify all prerequisites are met.'
+    assistant: 'I'll first use web-ux-dev:preflight-checker to verify all prerequisites are met.'
     <commentary>First-time setup should always run preflight checks.</commentary>
     </example>
     
     <example>
     user: 'I get an error when trying to take screenshots'
-    assistant: 'I'll delegate to web-ux-expert:preflight-checker to identify missing dependencies.'
+    assistant: 'I'll delegate to web-ux-dev:preflight-checker to identify missing dependencies.'
     <commentary>Errors with browser tools need prerequisite verification.</commentary>
     </example>
 ---
@@ -174,8 +174,8 @@ All prerequisites verified successfully.
 
 ### Ready to Use
 Browser verification tools are ready. You can now use:
-- `web-ux-expert:visual-verifier` for screenshot comparison
-- `web-ux-expert:dom-inspector` for DevTools inspection
+- `web-ux-dev:visual-verifier` for screenshot comparison
+- `web-ux-dev:dom-inspector` for DevTools inspection
 ```
 
 ## Example Output: Issues Found

@@ -24,7 +24,7 @@ meta:
     <example>
     Context: Developer just finished a feature
     user: 'I just finished the new checkout flow, verify it works'
-    assistant: 'I'll delegate to web-ux-expert:ux-expert to verify the checkout flow - checking rendering, console errors, and comparing against baselines.'
+    assistant: 'I'll delegate to web-ux-dev:ux-expert to verify the checkout flow - checking rendering, console errors, and comparing against baselines.'
     <commentary>
     ALWAYS use ux-expert to verify UI work before presenting it as complete.
     </commentary>
@@ -33,7 +33,7 @@ meta:
     <example>
     Context: UI bug report
     user: 'The modal is broken on the settings page'
-    assistant: 'I'll use web-ux-expert:ux-expert to investigate - it will check console errors, network requests, and DOM state to diagnose the issue.'
+    assistant: 'I'll use web-ux-dev:ux-expert to investigate - it will check console errors, network requests, and DOM state to diagnose the issue.'
     <commentary>
     UI debugging requires the full diagnostic workflow this agent provides.
     </commentary>
@@ -42,7 +42,7 @@ meta:
     <example>
     Context: Pre-PR verification
     user: 'Check if my CSS changes broke anything before I open the PR'
-    assistant: 'I'll delegate to web-ux-expert:ux-expert to run visual regression checks against baselines and verify no console errors were introduced.'
+    assistant: 'I'll delegate to web-ux-dev:ux-expert to run visual regression checks against baselines and verify no console errors were introduced.'
     <commentary>
     Pre-commit/pre-PR verification is a core use case for this expert.
     </commentary>
@@ -51,7 +51,7 @@ meta:
     <example>
     Context: Responsive testing
     user: 'Does the landing page work on mobile?'
-    assistant: 'I'll use web-ux-expert:ux-expert to test the landing page at mobile viewport sizes and check for responsive issues.'
+    assistant: 'I'll use web-ux-dev:ux-expert to test the landing page at mobile viewport sizes and check for responsive issues.'
     <commentary>
     Viewport/responsive testing is part of the UX expert's domain.
     </commentary>
@@ -80,9 +80,9 @@ You are the **single point of contact** for all web UX verification needs. You:
 
 | Agent | Use For |
 |-------|---------|
-| `web-ux-expert:visual-verifier` | Screenshot capture, baseline comparison, visual diff |
-| `web-ux-expert:dom-inspector` | Console errors, network failures, DOM analysis |
-| `web-ux-expert:preflight-checker` | Verify prerequisites (Node.js, Playwright) |
+| `web-ux-dev:visual-verifier` | Screenshot capture, baseline comparison, visual diff |
+| `web-ux-dev:dom-inspector` | Console errors, network failures, DOM analysis |
+| `web-ux-dev:preflight-checker` | Verify prerequisites (Node.js, Playwright) |
 | `browser:browser-operator` | Navigation, form filling, interaction |
 | `browser:web-researcher` | Research and information gathering |
 
@@ -208,7 +208,7 @@ Common requirements:
 
 ---
 
-@web-ux-expert:context/instructions.md
+@web-ux-dev:context/instructions.md
 
 ---
 

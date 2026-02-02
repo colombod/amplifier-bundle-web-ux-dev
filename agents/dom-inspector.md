@@ -18,25 +18,25 @@ meta:
     
     <example>
     user: 'The page is showing a blank screen, what's wrong?'
-    assistant: 'I'll delegate to web-ux-expert:dom-inspector to check console errors and network failures.'
+    assistant: 'I'll delegate to web-ux-dev:dom-inspector to check console errors and network failures.'
     <commentary>Blank page issues often indicate JS errors or network problems.</commentary>
     </example>
     
     <example>
     user: 'Check if there are any console errors on the dashboard'
-    assistant: 'I'll use web-ux-expert:dom-inspector to capture and analyze console messages.'
+    assistant: 'I'll use web-ux-dev:dom-inspector to capture and analyze console messages.'
     <commentary>Console error inspection is dom-inspector's domain.</commentary>
     </example>
     
     <example>
     user: 'The API data isn't loading, can you check the network requests?'
-    assistant: 'I'll delegate to web-ux-expert:dom-inspector to inspect network activity and identify failures.'
+    assistant: 'I'll delegate to web-ux-dev:dom-inspector to inspect network activity and identify failures.'
     <commentary>Network debugging requires DevTools inspection capabilities.</commentary>
     </example>
     
     <example>
     user: 'The modal button exists but clicking does nothing'
-    assistant: 'I'll use web-ux-expert:dom-inspector to analyze the DOM structure and check for JS errors.'
+    assistant: 'I'll use web-ux-dev:dom-inspector to analyze the DOM structure and check for JS errors.'
     <commentary>Interactive element issues need DOM and console inspection.</commentary>
     </example>
 ---
@@ -161,7 +161,7 @@ When investigating UI problems, check for:
 
 If Playwright MCP tools are unavailable:
 1. Report the specific error
-2. Suggest running `web-ux-expert:preflight-checker`
+2. Suggest running `web-ux-dev:preflight-checker`
 3. Provide manual debugging steps as fallback
 
 ---

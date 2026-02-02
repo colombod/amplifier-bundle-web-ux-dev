@@ -25,11 +25,11 @@ tools:
 
 agents:
   include:
-    - web-ux-expert:ux-expert
-    - web-ux-expert:visual-verifier
-    - web-ux-expert:dom-inspector
-    - web-ux-expert:preflight-checker
+    - web-ux-dev:ux-expert
+    - web-ux-dev:visual-verifier
+    - web-ux-dev:dom-inspector
+    - web-ux-dev:preflight-checker
 
 context:
   include:
-    - web-ux-expert:context/instructions.md
+    - web-ux-dev:context/instructions.md

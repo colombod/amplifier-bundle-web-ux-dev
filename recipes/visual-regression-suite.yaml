@@ -19,12 +19,12 @@ inputs:
 
 steps:
   - id: preflight
-    agent: web-ux-expert:preflight-checker
+    agent: web-ux-dev:preflight-checker
     prompt: |
       Verify browser tools are ready for visual regression testing.
 
   - id: run-tests
-    agent: web-ux-expert:visual-verifier
+    agent: web-ux-dev:visual-verifier
     prompt: |
       Run visual regression tests for these pages at {{inputs.base_url}}:
       {{inputs.pages}}
@@ -46,7 +46,7 @@ steps:
       - Notes
 
   - id: summary
-    agent: web-ux-expert:ux-expert
+    agent: web-ux-dev:ux-expert
     prompt: |
       Summarize the visual regression test results:
       

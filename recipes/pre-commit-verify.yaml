@@ -16,7 +16,7 @@ inputs:
 
 steps:
   - id: preflight
-    agent: web-ux-expert:preflight-checker
+    agent: web-ux-dev:preflight-checker
     prompt: |
       Run a quick preflight check to ensure browser tools are available.
       If any issues, report them clearly so the user can fix before continuing.
@@ -28,7 +28,7 @@ steps:
       Report if there are any issues accessing the URL.
 
   - id: console-check
-    agent: web-ux-expert:dom-inspector
+    agent: web-ux-dev:dom-inspector
     prompt: |
       Check the console for errors and warnings at {{inputs.url}}.
       Report:
@@ -39,7 +39,7 @@ steps:
       This is for pre-commit verification, so any errors should block the commit.
 
   - id: visual-check
-    agent: web-ux-expert:visual-verifier
+    agent: web-ux-dev:visual-verifier
     prompt: |
       Take a screenshot of {{inputs.url}} at {{inputs.viewport}} viewport.
       
@@ -51,7 +51,7 @@ steps:
       {% endif %}
 
   - id: summary
-    agent: web-ux-expert:ux-expert
+    agent: web-ux-dev:ux-expert
     prompt: |
       Synthesize the pre-commit verification results:
       

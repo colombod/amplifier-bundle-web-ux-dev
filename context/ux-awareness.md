@@ -1,10 +1,10 @@
 # Web UX Expert Capabilities
 
-You have access to web UX development expertise via the `web-ux-expert` bundle.
+You have access to web UX development expertise via the `web-ux-dev` bundle.
 
 ## When to Delegate
 
-**Delegate to `web-ux-expert:ux-expert`** for:
+**Delegate to `web-ux-dev:ux-expert`** for:
 - Verifying UI changes before commit/PR
 - Debugging UI issues (why isn't X rendering?)
 - Visual regression testing
@@ -15,10 +15,10 @@ You have access to web UX development expertise via the `web-ux-expert` bundle.
 
 | Task | Delegate To |
 |------|-------------|
-| Full verification workflow | `web-ux-expert:ux-expert` |
-| Screenshot comparison only | `web-ux-expert:visual-verifier` |
-| Console/network debugging only | `web-ux-expert:dom-inspector` |
-| Check prerequisites | `web-ux-expert:preflight-checker` |
+| Full verification workflow | `web-ux-dev:ux-expert` |
+| Screenshot comparison only | `web-ux-dev:visual-verifier` |
+| Console/network debugging only | `web-ux-dev:dom-inspector` |
+| Check prerequisites | `web-ux-dev:preflight-checker` |
 | General browser automation | `browser:browser-operator` |
 
 ## The Expert Orchestrates

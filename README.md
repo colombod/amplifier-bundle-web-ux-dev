@@ -18,7 +18,7 @@ This bundle **extends** [amplifier-bundle-browser](https://github.com/samueljkle
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  web-ux-expert                                              │
+│  web-ux-dev                                              │
 │  Focus: Development testing & verification                  │
 ├─────────────────────────────────────────────────────────────┤
 │  INCLUDES:                                                  │
@@ -40,7 +40,7 @@ This bundle **extends** [amplifier-bundle-browser](https://github.com/samueljkle
 ### 1. Install the bundle
 
 ```bash
-amplifier bundle add git+https://github.com/microsoft/amplifier-bundle-web-ux-expert --app
+amplifier bundle add git+https://github.com/microsoft/amplifier-bundle-web-ux-dev --app
 ```
 
 ### 2. Verify prerequisites
@@ -57,7 +57,7 @@ amplifier bundle add git+https://github.com/microsoft/amplifier-bundle-web-ux-ex
 
 ## Agents
 
-### `web-ux-expert:ux-expert` (Main Entry Point)
+### `web-ux-dev:ux-expert` (Main Entry Point)
 
 The orchestrator for all web UX verification workflows. **Start here** for most tasks.
 
@@ -67,7 +67,7 @@ The orchestrator for all web UX verification workflows. **Start here** for most 
 "Run visual regression tests before I open my PR"
 ```
 
-### `web-ux-expert:visual-verifier`
+### `web-ux-dev:visual-verifier`
 
 Screenshot capture and comparison specialist.
 
@@ -77,7 +77,7 @@ Screenshot capture and comparison specialist.
 "Create a baseline for the new feature page"
 ```
 
-### `web-ux-expert:dom-inspector`
+### `web-ux-dev:dom-inspector`
 
 Console errors, network failures, and DOM analysis.
 
@@ -87,7 +87,7 @@ Console errors, network failures, and DOM analysis.
 "Inspect the DOM structure of the modal"
 ```
 
-### `web-ux-expert:preflight-checker`
+### `web-ux-dev:preflight-checker`
 
 Verifies Node.js, Playwright, and browser dependencies.
 
@@ -106,16 +106,16 @@ Verifies Node.js, Playwright, and browser dependencies.
 
 | Recipe | Purpose | Usage |
 |--------|---------|-------|
-| `pre-commit-verify` | Verify before commit | `recipe_path=@web-ux-expert:recipes/pre-commit-verify.yaml` |
-| `debug-ui-issue` | Diagnose UI problems | `recipe_path=@web-ux-expert:recipes/debug-ui-issue.yaml` |
-| `visual-regression-suite` | Test multiple pages | `recipe_path=@web-ux-expert:recipes/visual-regression-suite.yaml` |
-| `create-baselines` | Establish baselines | `recipe_path=@web-ux-expert:recipes/create-baselines.yaml` |
+| `pre-commit-verify` | Verify before commit | `recipe_path=@web-ux-dev:recipes/pre-commit-verify.yaml` |
+| `debug-ui-issue` | Diagnose UI problems | `recipe_path=@web-ux-dev:recipes/debug-ui-issue.yaml` |
+| `visual-regression-suite` | Test multiple pages | `recipe_path=@web-ux-dev:recipes/visual-regression-suite.yaml` |
+| `create-baselines` | Establish baselines | `recipe_path=@web-ux-dev:recipes/create-baselines.yaml` |
 
 ### Example: Pre-commit verification
 
 ```bash
 amplifier tool invoke recipes operation=execute \
-  recipe_path=@web-ux-expert:recipes/pre-commit-verify.yaml \
+  recipe_path=@web-ux-dev:recipes/pre-commit-verify.yaml \
   context='{"url": "http://localhost:3000", "baseline_name": "homepage"}'
 ```
 
